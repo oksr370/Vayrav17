@@ -18,11 +18,46 @@ const filmAdditions = require('./data/film-additions');
 const frameToFilm = require('./data/frame-to-film');
 const fillVessel = require('./data/fill-vessel');
 const contentAdditions = require('./data/content-additions');
+const contentWave = require('./data/content-wave');
+const contentBulk = require('./data/content-bulk');
+
 const v13Content = require('./data/v13-content');
 const v14Content = require('./data/v14-content');
 const v15Content = require('./data/v15-content');
 const v16Content = require('./data/v16-content');
 const v20Content = require('./data/v20-content');
+// Yeni içerik dalgası: tüm temel ve ek oyun havuzlarına eklenir.
+// Büyük içerik paketi: her ana içerik havuzuna 30 yeni kayıt ekler.
+bank.TF_BANK.push(...contentBulk.TF);
+bank.CLOSEST_BANK.push(...contentBulk.CLOSEST);
+bank.QUIZ_BANK.push(...contentBulk.QUIZ);
+bank.LIAR_BANK.push(...contentBulk.LIAR);
+bank.EMOJI_BANK.push(...contentBulk.EMOJI);
+bank.WYR_BANK.push(...contentBulk.WYR);
+bank.ML_BANK.push(...contentBulk.ML);
+bank.IMPOSTER_BANK.push(...contentBulk.IMPOSTER);
+bank.MUSIC_BANK.push(...contentBulk.MUSIC);
+bank.FILM_BANK.push(...contentBulk.FILM);
+for (const tier of Object.keys(contentBulk.WORDS)) newGames.WORDS[tier].push(...contentBulk.WORDS[tier]);
+newGames.CONNECTIONS.push(...contentBulk.CONNECTIONS);
+newGames.BLUFF.push(...contentBulk.BLUFF);
+newGames.SURVEYS.push(...contentBulk.SURVEYS);
+newGames.BIGGER.push(...contentBulk.BIGGER);
+bank.TF_BANK.push(...contentWave.TF);
+bank.CLOSEST_BANK.push(...contentWave.CLOSEST);
+bank.QUIZ_BANK.push(...contentWave.QUIZ);
+bank.LIAR_BANK.push(...contentWave.LIAR);
+bank.EMOJI_BANK.push(...contentWave.EMOJI);
+bank.WYR_BANK.push(...contentWave.WYR);
+bank.ML_BANK.push(...contentWave.ML);
+bank.IMPOSTER_BANK.push(...contentWave.IMPOSTER);
+bank.MUSIC_BANK.push(...contentWave.MUSIC);
+bank.FILM_BANK.push(...contentWave.FILM);
+for (const tier of Object.keys(contentWave.WORDS)) newGames.WORDS[tier].push(...contentWave.WORDS[tier]);
+newGames.CONNECTIONS.push(...contentWave.CONNECTIONS);
+newGames.BLUFF.push(...contentWave.BLUFF);
+newGames.SURVEYS.push(...contentWave.SURVEYS);
+newGames.BIGGER.push(...contentWave.BIGGER);
 bank.TF_BANK.push(...v20Content.TF);
 bank.CLOSEST_BANK.push(...v20Content.CLOSEST);
 bank.QUIZ_BANK.push(...v20Content.QUIZ);
@@ -2503,7 +2538,7 @@ io.on('connection', s => {
     } else if (r.game === 'memorymatch' || r.game === 'smallestunique') {
       const num=Number(v); if(!Number.isInteger(num)||num<0||num>100) return;
       r.ans.set(k,{v:num,t:Date.now()});
-    } else if (r.game === 'closest') {
+    } else if (r.game === 'closest' || r.game === 'priceguess') {
       const num = Number(v);
       if (!Number.isFinite(num) || Math.abs(num) > 1e12) return;
       r.ans.set(k, { v: num, t: Date.now() });
